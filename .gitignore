@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.local
+
+# Local user data & uploaded CVs
+data/
+*.db
+*.db-wal
+*.db-shm
+*.pdf
+*.docx
+
+# Logs
+*.log

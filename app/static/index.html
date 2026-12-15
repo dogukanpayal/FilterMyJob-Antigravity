@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FilterMyJob — Antigravity Destekli İlan Masası</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d6e6e' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cline x1='12' y1='3' x2='12' y2='8'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Üst Komut Çubuğu -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="4" />
+            <line x1="12" y1="3" x2="12" y2="8" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">FilterMyJob</h1>
+          <p class="brand-subtitle" id="topbar-subtitle">TR &amp; Global Remote / Hybrid</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-open-profile" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span id="profile-button-label">Aday Profili</span>
+        </button>
+
+        <button type="button" id="btn-open-import" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>İlan Ekle</span>
+        </button>
+
+        <button type="button" id="btn-open-settings" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Ayarlar</span>
+        </button>
+
+        <button type="button" id="btn-scan-now" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+          </svg>
+          <span id="scan-btn-label">İlanları Tara</span>
+        </button>
+
+        <button type="button" id="btn-theme-toggle" class="btn btn-icon" aria-label="Temayı değiştir" title="Tema değiştir">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <line x1="12" y1="2" x2="12" y2="4" />
+            <line x1="12" y1="20" x2="12" y2="22" />
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+            <line x1="2" y1="12" x2="4" y2="12" />
+            <line x1="20" y1="12" x2="22" y2="12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Durum / Hata Bildirim Şeridi -->
+    <section id="status-banner" class="status-banner hidden" role="status" aria-live="polite">
+      <div class="status-banner-inner">
+        <span id="status-banner-text"></span>
+        <div class="status-banner-actions">
+          <button type="button" id="btn-banner-retry" class="btn btn-ghost hidden">Tekrar Dene</button>
+          <button type="button" id="btn-banner-close" class="btn btn-ghost" aria-label="Kapat">Kapat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editoryal Metrik ve Filtre Şeridi -->
+    <section class="control-strip" aria-label="Özet ve filtreler">
+      <div class="metrics-bar">
+        <div class="metric-item">
+          <span class="metric-label">Sana Uygun · İşlemsiz</span>
+          <span class="metric-value mono metric-success" id="stat-sana-uygun-new">0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Sana Uygun (60+)</span>
+          <span class="metric-value mono" id="stat-sana-uygun">0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Tüm Çekilenler</span>
+          <span class="metric-value mono" id="stat-all-fetched">0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">İnceleme Bekleyen</span>
+          <span class="metric-value mono" id="stat-pending-ai">0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Hedef Şehirler</span>
+          <span class="metric-value mono" id="stat-local-cities">0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Kaydedilen / Başvurulan</span>
+          <span class="metric-value mono" id="stat-tracked">0 / 0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Elenenler</span>
+          <span class="metric-value mono metric-muted" id="stat-rejected">0</span>
+        </div>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Kapsam filtresi">
+          <button type="button" class="filter-tab active" data-scope="sana_uygun_new">Sana Uygun (İşlemsiz)</button>
+          <button type="button" class="filter-tab" data-scope="sana_uygun">Sana Uygun</button>
+          <button type="button" class="filter-tab" data-scope="all_fetched">Tüm Çekilenler</button>
+          <button type="button" class="filter-tab" data-scope="pending_ai">İnceleme Bekleyen</button>
+          <button type="button" class="filter-tab" data-scope="kural_uygun">Uygun Kurallar</button>
+          <button type="button" class="filter-tab" data-scope="local_cities">Hedef Şehirler</button>
+          <button type="button" class="filter-tab" data-scope="tr_remote">TR Remote</button>
+          <button type="button" class="filter-tab" data-scope="global_remote">Global Remote</button>
+          <button type="button" class="filter-tab" data-scope="hybrid">Hybrid</button>
+          <button type="button" class="filter-tab" data-scope="rejected">Elenenler</button>
+          <button type="button" class="filter-tab" data-status="saved">Kaydedilenler</button>
+          <button type="button" class="filter-tab" data-status="applied">Başvurulanlar</button>
+        </div>
+
+        <div class="filter-controls">
+          <label class="search-field">
+            <span class="sr-only">İlanlarda ara</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="filter-search" placeholder="Pozisyon, şirket veya beceri ara..." maxlength="120" />
+          </label>
+
+          <label class="select-field">
+            <span>Kaynak</span>
+            <select id="filter-source">
+              <option value="all">Tümü</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="indeed">Indeed</option>
+              <option value="himalayas">Himalayas</option>
+              <option value="remotive">Remotive</option>
+              <option value="arbeitnow">Arbeitnow</option>
+              <option value="manual">Manuel</option>
+            </select>
+          </label>
+
+          <label class="select-field">
+            <span>Çekilme</span>
+            <select id="filter-fetched-within" aria-label="Çekilme zamanı filtresi">
+              <option value="all">Tüm Zamanlar</option>
+              <option value="1h">Son 1 Saat</option>
+              <option value="24h">Son 24 Saat</option>
+              <option value="3d">Son 3 Gün</option>
+              <option value="7d">Son 7 Gün</option>
+              <option value="30d">Son 30 Gün</option>
+            </select>
+          </label>
+
+          <label class="range-field">
+            <span>Min Puan: <strong id="min-score-val" class="mono">0</strong></span>
+            <input type="range" id="filter-min-score" min="0" max="90" step="5" value="0" />
+          </label>
+
+          <label class="checkbox-field">
+            <input type="checkbox" id="filter-hide-visa" />
+            <span>Kısıtlı/vize şartlıları gizle</span>
+          </label>
+
+          <button type="button" id="btn-rescore" class="btn btn-ghost" title="Bekleyen ilanları aday profiliyle ön eşleştir">
+            Profille Eşle
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ana İki Sütunlu İlan Masası -->
+    <main class="workbench" id="workbench">
+      <!-- Sol Liste Sütunu -->
+      <section class="list-pane" aria-label="İlan listesi">
+        <div class="list-pane-header">
+          <span id="list-count-label" class="mono">0 ilan</span>
+          <select id="filter-sort" aria-label="Sıralama">
+            <option value="score_desc">En Yüksek İhtimal</option>
+            <option value="newest">En Yeni Çekilen</option>
+          </select>
+        </div>
+
+        <div id="jobs-list" class="jobs-list"></div>
+      </section>
+
+      <!-- Sağ İnceleme Dosyası Sütunu -->
+      <section class="dossier-pane" id="dossier-pane" aria-label="İlan detay dosyası">
+        <button type="button" id="btn-mobile-back" class="btn btn-secondary mobile-back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Listeye Dön</span>
+        </button>
+        <div id="dossier-content" class="dossier-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Antigravity Aday Profili Çekmecesi -->
+  <div id="modal-profile" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-profile-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-profile-title">Aday Profili (profile.json)</h2>
+          <p class="modal-sub">Otomatik PDF tahmini yerine Antigravity (/kurulum) ile doğrulanan net beceri, deneyim ve dışlama profilin.</p>
+        </div>
+        <button type="button" class="btn btn-icon modal-close" data-close="modal-profile" aria-label="Kapat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-profile" class="modal-body stack-form">
+        <div id="active-profile-summary" class="profile-summary-box hidden"></div>
+
+        <div class="two-col-fields">
+          <label class="field-group">
+            <span>Ad Soyad</span>
+            <input type="text" id="prof-full-name" required maxlength="120" placeholder="Örn: Ahmet Yılmaz" />
+          </label>
+          <label class="field-group">
+            <span>Kısa Başlık</span>
+            <input type="text" id="prof-headline" required maxlength="160" placeholder="Örn: Junior Software Developer" />
+          </label>
+        </div>
+
+        <div class="two-col-fields">
+          <label class="field-group">
+            <span>Gerçek İş/Staj Deneyimi (Yıl)</span>
+            <input type="number" id="prof-exp-years" min="0" max="50" step="0.5" value="1" />
+          </label>
+          <label class="field-group">
+            <span>Kıdem Seviyesi</span>
+            <select id="prof-seniority">
+              <option value="Junior">Junior / Yeni Mezun</option>
+              <option value="Mid-Level">Mid-Level</option>
+              <option value="Senior">Senior</option>
+              <option value="Lead">Lead</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>Eğitim</span>
+          <input type="text" id="prof-education" maxlength="300" placeholder="Örn: Bilgisayar Mühendisliği, Lisans" />
+        </label>
+
+        <label class="field-group">
+          <span>Hedef Roller (virgülle ayır)</span>
+          <input type="text" id="prof-target-titles" maxlength="400" placeholder="Örn: Software Developer, Backend Developer" />
+        </label>
+
+        <label class="field-group">
+          <span>Ana Yetkinlikler (2x ağırlık, virgülle ayır)</span>
+          <input type="text" id="prof-primary-skills" maxlength="600" placeholder="Örn: Python, FastAPI, PostgreSQL" />
+        </label>
+
+        <label class="field-group">
+          <span>İkincil Yetkinlikler (virgülle ayır)</span>
+          <input type="text" id="prof-secondary-skills" maxlength="800" placeholder="Örn: Docker, Git, REST API" />
+        </label>
+
+        <label class="field-group">
+          <span>Dışlanacak / Ceza Verilecek Sinyaller (virgülle ayır)</span>
+          <input type="text" id="prof-exclude-signals" maxlength="500" placeholder="Senior, Principal, Staff, 5+ years, 5+ yıl" />
+        </label>
+
+        <label class="field-group">
+          <span>Kısa Profil Özeti</span>
+          <textarea id="prof-summary" rows="3" maxlength="1500" placeholder="Antigravity ile oluşturulan profil özeti..."></textarea>
+        </label>
+
+        <label class="checkbox-field">
+          <input type="checkbox" id="prof-sync-keywords" checked />
+          <span>Arama anahtar kelimelerini hedef rollerle eşitle</span>
+        </label>
+
+        <div class="modal-footer-actions">
+          <button type="button" id="btn-reset-profile" class="btn btn-danger-outline">Profili ve Verileri Sıfırla</button>
+          <button type="submit" id="btn-save-profile" class="btn btn-primary">Aday Profilini Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ayarlar Çekmecesi -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-settings-title">Tarama ve Kapsam Ayarları</h2>
+          <p class="modal-sub">Anahtar kelimeler, hedef şehirler, kaynak panoları ve Remote/Hybrid kuralları.</p>
+        </div>
+        <button type="button" class="btn btn-icon modal-close" data-close="modal-settings" aria-label="Kapat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-settings" class="modal-body stack-form">
+        <label class="field-group">
+          <span>Arama Anahtar Kelimeleri (virgülle ayır)</span>
+          <input type="text" id="set-keywords" required placeholder="Örn: Software Developer, Backend Developer" />
+        </label>
+
+        <label class="field-group">
+          <span>Hedef Ofis Şehirleri (virgülle ayır — boş bırakırsan sadece Remote/Hybrid)</span>
+          <input type="text" id="set-office-cities" maxlength="300" placeholder="Örn: İstanbul, Ankara" />
+        </label>
+
+        <div class="field-group">
+          <span>Taranacak İlan Kaynakları</span>
+          <div class="source-grid">
+            <label class="checkbox-field"><input type="checkbox" name="sources" value="linkedin" /> <span>LinkedIn (Ana Motor)</span></label>
+            <label class="checkbox-field"><input type="checkbox" name="sources" value="indeed" /> <span>Indeed (Opsiyonel)</span></label>
+            <label class="checkbox-field"><input type="checkbox" name="sources" value="himalayas" /> <span>Himalayas (Opsiyonel)</span></label>
+            <label class="checkbox-field"><input type="checkbox" name="sources" value="remotive" /> <span>Remotive (Opsiyonel)</span></label>
+            <label class="checkbox-field"><input type="checkbox" name="sources" value="arbeitnow" /> <span>Arbeitnow (Opsiyonel)</span></label>
+          </div>
+        </div>
+
+        <div class="two-col-fields">
+          <label class="field-group">
+            <span>Hedef Şehirler Süresi</span>
+            <select id="set-local-days">
+              <option value="1">Son 24 saat</option>
+              <option value="3">Son 3 gün</option>
+              <option value="7">Son 7 gün</option>
+              <option value="14">Son 14 gün</option>
+              <option value="30" selected>Son 30 gün</option>
+            </select>
+          </label>
+          <label class="field-group">
+            <span>Türkiye Remote / Hybrid Süresi</span>
+            <select id="set-tr-days">
+              <option value="1">Son 24 saat</option>
+              <option value="3">Son 3 gün</option>
+              <option value="7">Son 7 gün</option>
+              <option value="14">Son 14 gün</option>
+              <option value="30" selected>Son 30 gün</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="two-col-fields">
+          <label class="field-group">
+            <span>Dünya Geneli Remote Süresi</span>
+            <select id="set-global-days">
+              <option value="1">Son 24 saat</option>
+              <option value="3">Son 3 gün</option>
+              <option value="7">Son 7 gün</option>
+              <option value="14">Son 14 gün</option>
+              <option value="30" selected>Son 30 gün</option>
+            </select>
+          </label>
+          <label class="field-group">
+            <span>Sorgu Başına Limit</span>
+            <input type="number" id="set-max-results" min="5" max="100" value="25" />
+          </label>
+        </div>
+
+        <div class="rule-toggles">
+          <label class="checkbox-field">
+            <input type="checkbox" id="set-only-target-cities" checked />
+            <span>Ofisten çalışma (In-Office) yalnızca hedef şehirlerde olsun</span>
+          </label>
+          <label class="checkbox-field">
+            <input type="checkbox" id="set-include-hybrid" checked />
+            <span>Türkiye ve Dünya geneli tüm Hybrid ilanları dahil et</span>
+          </label>
+          <label class="checkbox-field">
+            <input type="checkbox" id="set-include-global-remote" checked />
+            <span>Türkiye ve Dünya geneli tüm Remote ilanları dahil et</span>
+          </label>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-header">
+            <span>Antigravity Akıllı İlan Değerlendirme</span>
+            <span class="badge badge-accent">Harici API Anahtarsız</span>
+          </div>
+          <p class="field-hint">İlk kurulumda Antigravity sohbetinde "/kurulum", tarama ve puanlama için "/ilan-degerlendir" veya "son 7 günü tara" diyerek ayarları güncelleyip ilanları puanlatabilirsin.</p>
+        </div>
+
+        <div class="modal-footer-actions">
+          <span></span>
+          <button type="submit" id="btn-save-settings" class="btn btn-primary">Ayarları Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manuel İlan Ekleme Çekmecesi -->
+  <div id="modal-import" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-import-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-import-title">Dış Kaynaktan İlan Analiz Et</h2>
+          <p class="modal-sub">Kariyer.net veya şirket kariyer sayfasından gördüğün bir ilanı yapıştır, kural ve profil uyumunu hemen ölç.</p>
+        </div>
+        <button type="button" class="btn btn-icon modal-close" data-close="modal-import" aria-label="Kapat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-import-job" class="modal-body stack-form">
+        <div class="two-col-fields">
+          <label class="field-group">
+            <span>Pozisyon Başlığı</span>
+            <input type="text" id="imp-title" required maxlength="200" placeholder="Örn: Senior Python Developer" />
+          </label>
+          <label class="field-group">
+            <span>Şirket</span>
+            <input type="text" id="imp-company" required maxlength="200" placeholder="Örn: Anadolu Tech" />
+          </label>
+        </div>
+
+        <div class="two-col-fields">
+          <label class="field-group">
+            <span>Konum</span>
+            <input type="text" id="imp-location" maxlength="200" placeholder="Örn: İstanbul, Turkey veya Remote" />
+          </label>
+          <label class="field-group">
+            <span>Çalışma Şekli</span>
+            <select id="imp-work-mode">
+              <option value="unknown">Otomatik Algıla</option>
+              <option value="remote">Remote (Uzaktan)</option>
+              <option value="hybrid">Hybrid (Hibrit)</option>
+              <option value="in_office">In-Office (Ofisten)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>İlan Bağlantısı (Opsiyonel)</span>
+          <input type="url" id="imp-url" maxlength="1000" placeholder="https://..." />
+        </label>
+
+        <label class="field-group">
+          <span>İlan Metni</span>
+          <textarea id="imp-description" required rows="6" maxlength="30000" placeholder="İlan açıklamasını ve aranan nitelikleri buraya yapıştır..."></textarea>
+        </label>
+
+        <button type="submit" id="btn-submit-import" class="btn btn-primary">Kural ve Profil Uyumunu Analiz Et</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

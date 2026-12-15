@@ -1,0 +1,37 @@
+{
+  "full_name": "Örnek Aday",
+  "headline": "Junior Software Developer",
+  "experience_years": 1.0,
+  "seniority_level": "Junior",
+  "education": "Bilgisayar Mühendisliği, Lisans",
+  "target_titles": [
+    "Software Developer",
+    "Backend Developer"
+  ],
+  "primary_skills": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL"
+  ],
+  "secondary_skills": [
+    "Docker",
+    "Git",
+    "REST API"
+  ],
+  "exclude_signals": [
+    "Senior",
+    "Principal",
+    "Staff",
+    "5+ years",
+    "5+ yıl"
+  ],
+  "languages": [
+    "Türkçe (Ana dil)",
+    "İngilizce (B2/C1)"
+  ],
+  "summary": "Antigravity tarafından doğrulanan net aday profili şablonu.",
+  "suggested_queries": [
+    "Software Developer",
+    "Backend Developer"
+  ]
+}
